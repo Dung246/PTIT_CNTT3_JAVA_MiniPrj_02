@@ -1,77 +1,135 @@
-package BT_SRS;
-import java.util.*;
-public class Main {
-    static Scanner scanner = new Scanner(System.in);
+import java.util.Scanner;
 
+class Student {
+    private String id;
+    private String name;
+    private double score;
+
+    public Student() {
+    }
+
+    public Student(String id, String name, double score) {
+        this.id = id;
+        this.name = name;
+        this.score = score;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public double getScore() {
+        return score;
+    }
+
+    public void setScore(double score) {
+        this.score = score;
+    }
+
+    public String getRank() {
+        if (score >= 8.0) {
+            return "Gioi";
+        } else if (score >= 6.5) {
+            return "Kha";
+        } else {
+            return "Trung Binh";
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Ma: " + id + " | Ten: " + name + " | Diem: " + score + " | Hoc luc: " + getRank();
+    }
+}
+
+public class Main {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Student[] students = new Student[100];
+        int count = 0;
         int choice;
+
         do {
-            showMenu();
-            choice = Integer.parseInt(readInt());
+            System.out.println("===== QUAN LY DIEM SINH VIEN =====");
+            System.out.println("1. Nhap danh sach sinh vien");
+            System.out.println("2. Hien thi danh sach sinh vien");
+            System.out.println("3. Tim kiem sinh vien theo hoc luc");
+            System.out.println("5. Thoat");
+            System.out.println("==================================");
+            System.out.print("Chon chuc nang: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
             switch (choice) {
                 case 1:
-                    showMenu();
+                    System.out.print("Nhap so luong sinh vien: ");
+                    int n = sc.nextInt();
+                    sc.nextLine();
+
+                    for (int i = 0; i < n; i++) {
+                        String id;
+                        while (true) {
+                            System.out.print("Nhap ma sinh vien: ");
+                            id = sc.nextLine();
+                            if (id.startsWith("SV") && id.length() == 5 && id.substring(2).matches("\\d{3}")) {
+                                break;
+                            }
+                            System.out.println("Ma sinh vien khong hop le");
+                        }
+
+                        System.out.print("Nhap ho ten: ");
+                        String name = sc.nextLine();
+
+                        System.out.print("Nhap diem trung binh: ");
+                        double score = sc.nextDouble();
+                        sc.nextLine();
+
+                        students[count++] = new Student(id, name, score);
+                    }
                     break;
+
                 case 2:
-                    showList();
+                    for (int i = 0; i < count; i++) {
+                        System.out.println(students[i]);
+                    }
                     break;
+
                 case 3:
-                    getRank();
+                    System.out.print("Nhap hoc luc can tim: ");
+                    String rank = sc.nextLine();
+                    boolean found = false;
+
+                    for (int i = 0; i < count; i++) {
+                        if (students[i].getRank().equalsIgnoreCase(rank)) {
+                            System.out.println(students[i]);
+                            found = true;
+                        }
+                    }
+
+                    if (!found) {
+                        System.out.println("Khong tim thay sinh vien phu hop");
+                    }
                     break;
-                case 4:
-                    ;
-                    break;
+
                 case 5:
-                    System.out.println("Thoát chương trình");
+                    System.out.println("Thoat chuong trinh");
                     break;
+
                 default:
-                    System.out.println("Lựa chọn không hợp lệ");
+                    System.out.println("Lua chon khong hop le");
             }
-        } while (choice != 0);
+        } while (choice != 5);
     }
-
-    static void showMenu() {
-        System.out.println("\n===== Quản lí điểm sinh viên =====");
-        System.out.println("1. Nhập danh sách sinh viên");
-        System.out.println("2. Hiển thị danh sách sinh viên ");
-        System.out.println("3. Tìm kiếm sinh viên theo học lực");
-        System.out.println("4. Sắp xếp theo học lực giảm dần ");
-        System.out.println("0. Thoát");
-        System.out.println("\n====================================");
-        System.out.print("\nChọn chức năng: ");
-    }
-
-    static String readInt() {
-        while (!scanner.hasNextInt()) {
-            scanner.next();
-            System.out.print("Nhập số danh sách sinh viên : ");
-        }
-        return scanner.next();
-    }
-
-    static void showList() {
-        scanner.nextLine();
-        System.out.print("Nhập thông tin sinh viên: ");
-        String s = scanner.nextLine();
-
-        String clean = s.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
-
-    }
-
-
-    static String getRank(){
-        scanner.nextLine();
-        System.out.println("Nhập điểm");
-        float grade= scanner.nextFloat();
-        if(grade >= 8.0){
-            System.out.println("Giỏi");
-        }else if(grade >= 6.5 && grade <8.0){
-            System.out.println("Kha");
-        }else if(grade <6.5){
-            System.out.println("Trung bình");
-        }else{
-            System.out.println("Không hợp lệ");
-        }
-        return "THoát";
-        }
-    }
+}
